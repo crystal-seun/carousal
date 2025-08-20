@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Carousel</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 20px;
+    }
+
+    #carousel {
+      width: 400px;
+      height: 250px;
+      margin: 20px auto;
+      overflow: hidden;
+      position: relative;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+    }
+
+    #carousel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    #carousel img.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Carousel images</h2>
+  <input type="file" id="imageInput" multiple accept="image/*">
+  
+  <div id="carousel"></div>
+
+  <script>
+    let input = document.getElementById("imageInput");
+    let carousel = document.getElementById("carousel");
+    let images = [];
+    let currentIndex = 0;
+    let interval;
+
+    input.addEventListener("change", (event) => {
+      const files = event.target.files;
+      carousel.innerHTML = ""; // clear old images
+      images = [];
+
+      // Load selected images
+      for (let i = 0; i < files.length; i++) {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(files[i]);
+        if (i === 0) img.classList.add("active"); // show first image
+        carousel.appendChild(img);
+        images.push(img);
+      }
+
+      currentIndex = 0;
+      startCarousel();
+    });
+
+    function startCarousel() {
+      if (interval) clearInterval(interval); // restart if already running
+      interval = setInterval(() => {
+        if (images.length > 0) {
+          images[currentIndex].classList.remove("active");
+          currentIndex = (currentIndex + 1) % images.length;
+          images[currentIndex].classList.add("active");
+        }
+      }, 2000);
+    }
+  </script>
+
+</body>
+</html>
